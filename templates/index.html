@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fun Emoji Translator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Fun Emoji Translator 🎉</h1>
+
+    <form method="post" id="translateForm">
+      <textarea name="text" id="text" placeholder="Type something... (e.g., I am happy to study)" required>{{ original }}</textarea>
+      <div class="actions">
+        <button type="submit" class="btn">Translate</button>
+        <button type="button" class="btn alt" id="translateAjax">Translate (AJAX)</button>
+        <button type="button" class="btn ghost" id="clearBtn">Clear</button>
+      </div>
+    </form>
+
+    <div class="result">
+      <h3>Translated Output</h3>
+      <div id="output">{{ translated }}</div>
+      <div class="result-actions">
+        <button id="copyBtn" class="btn small">Copy</button>
+        <button id="downloadBtn" class="btn small">Download .txt</button>
+      </div>
+    </div>
+
+    <div class="hint">
+      Tip: Add more words to the emoji map in <code>app.py</code> to make it smarter! 😎
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
